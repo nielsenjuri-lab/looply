@@ -1,0 +1,38 @@
+# Flutter
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/.pub-cache/
+app/.pub/
+app/build/
+app/*.iml
+app/.idea/
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Pods/
+app/ios/.generated/
+app/ios/Runner/GeneratedPluginRegistrant.*
+app/ios/Runner/Assets.xcassets/AppIcon.appiconset/
+app/macos/Flutter/GeneratedPluginRegistrant.swift
+app/windows/flutter/generated_plugin_registrant.cc
+app/windows/flutter/generated_plugin_registrant.h
+app/windows/flutter/generated_plugins.cmake
+app/linux/flutter/generated_plugin_registrant.cc
+app/linux/flutter/generated_plugin_registrant.h
+app/linux/flutter/generated_plugins.cmake
+
+# Env / secrets
+.env
+*.env
+app/lib/core/env.dart
+supabase/.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
