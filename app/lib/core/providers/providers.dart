@@ -1,16 +1,29 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/repositories/item_repository.dart';
 import '../../data/repositories/booking_repository.dart';
+import '../../data/repositories/supabase_item_repository.dart';
+import '../../data/repositories/supabase_booking_repository.dart';
 import '../models.dart';
+
+// ─── Auth state ────────────────────────────────────────────────────────────
+
+final authStateProvider = StreamProvider<AuthState>((ref) {
+  return Supabase.instance.client.auth.onAuthStateChange;
+});
+
+final currentUserProvider = Provider<User?>((ref) {
+  return Supabase.instance.client.auth.currentUser;
+});
 
 // ─── Repositories ──────────────────────────────────────────────────────────
 
 final itemRepositoryProvider = Provider<ItemRepository>((ref) {
-  return MockItemRepository();
+  return SupabaseItemRepository();
 });
 
 final bookingRepositoryProvider = Provider<BookingRepository>((ref) {
-  return MockBookingRepository();
+  return SupabaseBookingRepository();
 });
 
 // ─── Items ──────────────────────────────────────────────────────────────────
